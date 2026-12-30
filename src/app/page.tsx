@@ -1,5 +1,5 @@
-import GymApp from "@/components/gym-app";
+import FormApp from "@/components/app/form-app";
 
 export default function Home() {
-  return <GymApp />;
+  return <FormApp />;
 }

@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, CheckCircle2, Dumbbell, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
 import { initialPlans } from "@/lib/data";
+import { gymDbKey, type GymDatabase, type Plan } from "@/lib/gym-db";
 import { gymToday, initialRegistrations, plansKey, readStored, registrationKey, saveStored, whatsappNumber } from "@/lib/workflows";
 import type { Registration } from "@/lib/workflows";
 
@@ -12,11 +16,15 @@ export default function JoinPage() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
   const [plans, setPlans] = useState(initialPlans);
+  const [logo, setLogo] = useState("");
 
   useEffect(() => {
     const value = new URLSearchParams(window.location.search).get("token") || "";
     setToken(value);
-    setPlans(readStored(plansKey, initialPlans));
+    const storedDb = readStored<Partial<GymDatabase> | null>(gymDbKey, null);
+    const storedPlans = storedDb?.plans?.length ? storedDb.plans : readStored<Plan[]>(plansKey, initialPlans);
+    setPlans(storedPlans);
+    setLogo(storedDb?.settings?.logo || "");
     setReady(true);
   }, []);
 
@@ -33,5 +41,27 @@ export default function JoinPage() {
     setDone(true);
   }
 
-  return <div className="login-page join-page"><div className="login-brand"><span className="brand-icon"><Dumbbell size={28}/></span><strong>FORM<span>.</span></strong><small>GYM MANAGEMENT</small></div><section className="login-card"><div className="eyebrow"><i/> MEMBER REGISTRATION</div><h1>{done ? "You’re on the list" : "Join the gym"}<span>.</span></h1><p>{done ? "Your details were submitted for admin approval. You’ll be added after the gym reviews your request." : "Fill in your details below. The gym will review your request before adding you."}</p>{!ready ? <p>Loading registration…</p> : !/^[a-zA-Z0-9-]{8,80}$/.test(token) ? <p className="error-text" role="alert">This registration link is invalid. Please ask the gym for a new QR code.</p> : done ? <div className="join-success"><CheckCircle2 size={42}/><strong>Submitted for approval</strong><small>You can now close this page.</small></div> : <form onSubmit={submit}><label className="field"><span>Full name</span><input name="name" placeholder="e.g. Ahmed Khan" required/></label><label className="field"><span>Phone number</span><input name="phone" type="tel" placeholder="+92 300 1234567" required/></label><label className="field"><span>Preferred plan</span><select name="plan" required>{plans.filter(plan => plan.active).map(plan => <option key={plan.name}>{plan.name}</option>)}</select></label><label className="field"><span>Gender (optional)</span><select name="gender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select></label><label className="field"><span>Notes (optional)</span><textarea name="notes" placeholder="Anything we should know?"/></label><label className="consent"><input type="checkbox" name="consent"/><span>I agree to receive membership reminders on WhatsApp.</span></label>{error && <p className="error-text" role="alert">{error}</p>}<button className="button primary" type="submit">Submit registration <ArrowRight size={18}/></button></form>}<small><ShieldCheck size={14}/> Your details are only used for your gym membership.</small></section></div>;
+  return (
+    <div className="login-screen">
+      <section className="login-card-new">
+        <div className="login-toolbar"><ThemeToggle /></div>
+        <div className="brand"><BrandMark logo={logo} /><span className="brand-copy"><strong>FORM</strong><small>GYM MANAGEMENT</small></span></div>
+        <h1 suppressHydrationWarning>{done ? "You’re on the list." : "Join the gym."}</h1>
+        <p>{done ? "Your details were submitted for admin approval." : "Fill in your details below. The gym will review your request before adding you."}</p>
+        {!ready ? <p>Loading registration…</p> : !/^[a-zA-Z0-9-]{8,80}$/.test(token) ? <p className="error-text" role="alert">This registration link is invalid. Please ask the gym for a new QR code.</p> : done ? <div className="stack"><CheckCircle2 size={42} /><strong>Submitted for approval</strong></div> : (
+          <form className="stack" onSubmit={submit}>
+            <label className="field"><span>Full name</span><input name="name" placeholder="e.g. Ahmed Khan" required /></label>
+            <label className="field"><span>Phone number</span><input name="phone" type="tel" placeholder="+92 300 1234567" required /></label>
+            <label className="field"><span>Preferred plan</span><select name="plan" required>{plans.filter(plan => plan.active).map(plan => <option key={plan.name}>{plan.name}</option>)}</select></label>
+            <label className="field"><span>Gender (optional)</span><select name="gender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+            <label className="field"><span>Notes (optional)</span><textarea name="notes" placeholder="Anything we should know?" /></label>
+            <label className="consent-row"><input type="checkbox" name="consent" /><span>I agree to receive membership reminders on WhatsApp.</span></label>
+            {error ? <p className="error-text" role="alert">{error}</p> : null}
+            <Button type="submit">Submit registration</Button>
+          </form>
+        )}
+        <p className="muted"><ShieldCheck size={14} /> Your details are only used for your gym membership.</p>
+      </section>
+    </div>
+  );
 }

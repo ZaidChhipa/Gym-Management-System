@@ -1,8 +1,10 @@
 # FORM Gym Management
 
-FORM is a mobile-first gym management interface built with Next.js App Router, TypeScript and Tailwind CSS. This first milestone is a UI preview only: it uses sample data and in-memory interactions; it does not connect to a database, authentication, camera, AI, WhatsApp or PDF services.
+FORM is a mobile-first gym management app built with Next.js App Router, TypeScript and Tailwind CSS. The approved cream, lime and black interface is the app. Records are stored in this browser until a hosted database is connected.
 
-## Run the preview
+Currency defaults to PKR and the timezone defaults to Asia/Karachi. Both can be changed in Settings.
+
+## Run the app
 
 1. Install Node.js 20.9 or newer if it is not installed.
 2. Open this folder in a terminal.
@@ -10,20 +12,23 @@ FORM is a mobile-first gym management interface built with Next.js App Router, T
 4. Run `npm run dev`.
 5. Open `http://localhost:3000`.
 
-To stop the preview, press `Ctrl+C` in the terminal.
+To stop the app, press `Ctrl+C` in the terminal.
 
-## Try the UI
+## Try the app
 
-- Open **Members** to search, filter, view a profile or add a sample member manually. Choose **Registration QR** to give customers a scannable form.
-- Open **Registrations** to generate or regenerate a QR, copy its link, and open the customer form in a new tab. Customers submit their details for admin approval; approve or reject them in **Approvals → Registrations**. Preview submissions sync between tabs of the same browser; another device needs a backend to share data.
-- Open **Check in** to try manual entry and the demo QR flow; actual camera access is not connected.
-- Open **Invoices & payments** to access **Payments**, **Invoices** (including print/save PDF) and **Dues**. Open **Expenses** to add sample records and export CSV.
-- Open **Slip upload** to select an image and submit a sample slip, then review it in **Approvals**.
-- Open **Reminders** to see expiring and expired subscriptions, unpaid dues and WhatsApp consent. Use **WhatsApp** to open a prepared message and **Mark sent** only after sending it yourself. The preview does not send messages automatically.
-- Open **Settings** to preview gym details, plans, staff permissions and reminders.
-- Click the owner card at the bottom of the sidebar to preview the login screen; the sign-in button returns to the dashboard.
+- Sign in on the login screen. This preview does not require a real password.
+- Use the moon or sun button to switch between light mode and dark mode. The choice is saved on this device.
+- Use **Dashboard** for live totals from the member, attendance, payment, expense and slip records in this browser.
+- Open **Members** to search, filter, add a member or open a profile with QR, payments and attendance.
+- Open **Registrations** to share the customer QR. Approve or reject submissions in **Approvals**.
+- Open **Check in** for manual entry or the demo QR flow. A repeat scan within 2 hours is blocked. Expired members need a reason before entry is allowed.
+- Open **Payments**, **Invoices** and **Dues** to record fees, print an invoice and follow unpaid balances.
+- Open **Expenses**, **Slip upload** and **Approvals** to record costs and review pending slips.
+- Open **Reminders** to send WhatsApp messages by hand, then mark them as sent.
+- Open **Plans**, **Staff**, **Reports** and **Settings** to manage the gym. Settings can add or replace the gym logo.
+- Open `/join?token=...` from a registration link to submit a customer form.
 
-Most data resets when the page is refreshed. QR registration requests and their approval status, the current registration token, plans and manually marked reminders are stored only in your browser for this preview. Sample plans and prices are demonstration data, not hardcoded production configuration. The full development roadmap is in [Gym-System-Development-Plan.md](Gym-System-Development-Plan.md).
+There is no hosted PostgreSQL or Supabase project in this repository yet. Until that is connected, the new screens keep working from the records saved in this browser. Sample members, plans and payments are demonstration data.
 
 ## Checks
 

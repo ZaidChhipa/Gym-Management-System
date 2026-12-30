@@ -13,19 +13,20 @@ test("initial demo members have unique IDs and known statuses", () => {
 });
 
 test("UI exposes each planned management screen", () => {
-  const app = readFileSync(new URL("../src/components/gym-app.tsx", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../src/components/app/form-app.tsx", import.meta.url), "utf8");
   for (const screen of ["Dashboard", "Members", "Registrations", "Check in", "Attendance", "Payments", "Invoices", "Dues", "Expenses", "Slip upload", "Approvals", "Reminders", "Reports", "Settings"]) {
     assert.ok(app.includes(`title: "${screen}"`), `${screen} is not in navigation`);
   }
   assert.ok(app.includes("Welcome back"), "login preview is not present");
+  assert.ok(app.includes("Gym logo"), "settings logo upload is not present");
 });
 
 test("registration and invoices are connected to their UI actions", () => {
-  const app = readFileSync(new URL("../src/components/gym-app.tsx", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../src/components/app/form-app.tsx", import.meta.url), "utf8");
   const join = readFileSync(new URL("../src/app/join/page.tsx", import.meta.url), "utf8");
   assert.ok(app.includes("decideRegistration(item, \"Approved\")"));
   assert.ok(app.includes("registrationUrl"));
-  assert.ok(app.includes("Invoices & payments"));
+  assert.ok(app.includes("title: \"Invoices\""));
   assert.ok(app.includes("window.print()"));
   assert.ok(join.includes("status: \"Pending\""));
   assert.ok(join.includes("consent: data.get(\"consent\") === \"on\""));
